@@ -1,0 +1,330 @@
+:root {
+  color-scheme: dark;
+  --glass: rgba(8, 12, 13, 0.72);
+  --line: rgba(167, 226, 217, 0.22);
+  --text: #edf7f4;
+  --muted: #9bb7b2;
+  --danger: #ff615f;
+  --warn: #ffcb66;
+  --ok: #61e39f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#game {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #020404;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(240px, 1fr);
+  gap: 12px;
+  pointer-events: none;
+}
+
+.brand,
+#warnings,
+.overlay {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.38);
+}
+
+.model-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.38);
+}
+
+.model-bar span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.brand {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.brand strong {
+  font-size: 18px;
+}
+
+.brand span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#warnings {
+  min-height: 72px;
+  padding: 12px;
+  border-radius: 8px;
+  color: var(--warn);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+#cameraCountdown {
+  position: fixed;
+  left: 50%;
+  top: 48%;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  min-width: 180px;
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 230, 170, 0.42);
+  border-radius: 8px;
+  background: rgba(8, 6, 5, 0.72);
+  color: #ffe6a8;
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 0 18px rgba(255, 196, 91, 0.85), 0 2px 0 #000;
+  box-shadow: 0 0 44px rgba(255, 86, 43, 0.28);
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button {
+  min-height: 44px;
+  border: 1px solid rgba(206, 255, 244, 0.25);
+  border-radius: 6px;
+  background: #102120;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  outline: none;
+  border-color: rgba(108, 236, 197, 0.9);
+  background: #17322f;
+}
+
+button.active {
+  border-color: var(--warn);
+  background: #332611;
+}
+
+button.danger {
+  border-color: var(--danger);
+  background: #351313;
+}
+
+.overlay {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 28px));
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  padding: 24px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.menu {
+  top: 48%;
+}
+
+.overlay h1,
+.overlay h2 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 6vw, 54px);
+}
+
+.overlay p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.tutorial {
+  margin: 0 0 18px;
+  padding: 14px;
+  border: 1px solid rgba(167, 226, 217, 0.18);
+  border-radius: 8px;
+  background: rgba(3, 8, 8, 0.5);
+  text-align: left;
+}
+
+.tutorial h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.tutorial ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.tutorial li {
+  margin: 0 0 5px;
+}
+
+.tutorial .keys {
+  margin: 10px 0 0;
+  color: var(--warn);
+  font-size: 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+.death {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: white;
+}
+
+.death.hidden {
+  display: none;
+}
+
+#deathText {
+  max-width: min(620px, calc(100vw - 28px));
+  text-align: center;
+  font-size: clamp(28px, 8vw, 86px);
+  color: #ff2020;
+  text-shadow: 0 0 16px rgba(255, 0, 0, 0.95), 0 0 34px rgba(0, 0, 0, 0.95);
+  opacity: 0;
+}
+
+.death.heat {
+  background: radial-gradient(circle, rgba(255, 190, 80, 0.34), rgba(128, 0, 0, 0.88) 65%, #160000);
+  animation: burnPulse 1.8s ease-in forwards;
+}
+
+.death.radiation {
+  background: radial-gradient(circle, rgba(140, 255, 126, 0.28), rgba(80, 12, 18, 0.9) 68%, #050000);
+  animation: radPulse 2s ease-in forwards;
+}
+
+.death.pressure {
+  background: radial-gradient(circle, rgba(255, 244, 180, 0.95), rgba(255, 73, 20, 0.85) 30%, #050000 75%);
+  animation: blast 1.3s ease-out forwards;
+}
+
+.death.power {
+  background: #000;
+  animation: blackout 10s ease-in forwards;
+}
+
+.death.entity,
+.death.reactor {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8), rgba(150, 0, 0, 0.78) 42%, #030000 78%);
+  animation: jump 1.4s steps(4, end) forwards;
+}
+
+.death.heat #deathText,
+.death.radiation #deathText,
+.death.pressure #deathText,
+.death.power #deathText,
+.death.entity #deathText,
+.death.reactor #deathText {
+  animation: deathWords 1.2s ease-out 0.18s forwards;
+  animation-duration: 5s;
+}
+
+@keyframes burnPulse {
+  0% { opacity: 0; filter: brightness(1); }
+  35% { opacity: 1; filter: brightness(1.8) contrast(1.4); }
+  100% { opacity: 1; filter: brightness(0.6) contrast(1.9); }
+}
+
+@keyframes radPulse {
+  0% { opacity: 0; filter: hue-rotate(0deg) saturate(1); }
+  45% { opacity: 1; filter: hue-rotate(80deg) saturate(3); }
+  100% { opacity: 1; filter: hue-rotate(30deg) saturate(1.7); }
+}
+
+@keyframes blast {
+  0% { opacity: 0; transform: scale(0.8); }
+  18% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); background-color: #000; }
+}
+
+@keyframes blackout {
+  0% { opacity: 0; }
+  45% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+@keyframes jump {
+  0% { opacity: 0; transform: scale(0.7) rotate(0deg); }
+  20% { opacity: 1; transform: scale(1.08) rotate(-2deg); }
+  45% { opacity: 1; transform: scale(1.22) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes deathWords {
+  0% { opacity: 0; transform: scale(0.85); }
+  12% { opacity: 1; transform: scale(1); }
+  82% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 0; transform: scale(0.98); }
+}
+
+@media (max-width: 820px) {
+  #hud {
+    grid-template-columns: 1fr;
+  }
+
+  #warnings {
+    min-height: 48px;
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Night Shift: Core Control</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="scene" aria-label="3D nuclear power plant control room"></canvas>
+
+      <section id="hud" aria-live="polite">
+        <div class="brand">
+          <span>Night <b id="night">1</b></span>
+          <strong>Core Control</strong>
+          <span id="clock">12:00 AM</span>
+        </div>
+
+        <div id="warnings"></div>
+      </section>
+
+      <div id="cameraCountdown" class="hidden" aria-live="polite"></div>
+
+      <section id="menu" class="overlay menu">
+        <h1>Core Control</h1>
+        <p>
+          Five nights. One failing reactor. Things in the plant want the control room,
+          and some want the reactor itself.
+        </p>
+        <div class="tutorial">
+          <h2>Tutorial</h2>
+          <ul>
+            <li>Reach 6 AM to finish each night. Five nights wins the prototype.</li>
+            <li>Click the labeled controls on the dash in front of you.</li>
+            <li>Coolant lowers heat but raises pressure.</li>
+            <li>Vent lowers pressure but leaks radiation.</li>
+            <li>Scrubber lowers radiation but warms the core.</li>
+            <li>Light reveals the wall indicators for 5 seconds, then needs 5 seconds to recharge.</li>
+            <li>Stalker and Crawler: seal their doors.</li>
+            <li>Watcher: hold Cameras for 5 seconds when it appears at the glass.</li>
+            <li>Reactor intruder: use Purge before it reaches the core.</li>
+            <li>Ceiling leech: it crawls in from the side. Boost only burns it off once radiation reaches 65% or higher.</li>
+            <li>Boost restores power but raises radiation.</li>
+            <li>Every night gets faster, less forgiving, and more crowded.</li>
+          </ul>
+          <p class="keys">Keyboard: 1 Coolant, 2 Vent, 3 Scrubber, 4 Left Door, 5 Right Door, 6 Cameras, 7 Purge, 8 Light, 9 Boost, M Sound.</p>
+        </div>
+        <button id="start">Start Night 1</button>
+        <button id="fullscreen">Fullscreen</button>
+        <button id="mute">Sound On</button>
+      </section>
+
+      <section id="nightBreak" class="overlay hidden">
+        <h2 id="nightBreakTitle">Night Complete</h2>
+        <p id="nightBreakText">The lights come back on. Breathe while you can.</p>
+        <button id="nextNight">Start Next Night</button>
+      </section>
+
+      <section id="ending" class="overlay hidden">
+        <h2 id="endingTitle">Shift Complete</h2>
+        <p id="endingText"></p>
+        <button id="restart">Back To Menu</button>
+      </section>
+
+      <section id="deathFx" class="death hidden" aria-hidden="true">
+        <div id="deathText"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
